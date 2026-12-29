@@ -31,6 +31,7 @@ class PermissionStore {
       level: LEVELS.includes(rec.level) ? rec.level : 'folder',
       folder: rec.folder || '',
       allowSensitive: rec.allowSensitive === true,
+      allowShell: rec.allowShell === true,
     };
   }
   set(member, patch) {
@@ -41,6 +42,7 @@ class PermissionStore {
     if (!LEVELS.includes(next.level)) throw Error('Izin harus penuh, folder, atau chat');
     next.folder = String(next.folder || '').trim();
     next.allowSensitive = next.allowSensitive === true && next.level === 'penuh';
+    next.allowShell = next.allowShell === true; // default mati, pemilik menyalakan eksplisit
     this.data[key] = next; this.save();
     return next;
   }
@@ -152,6 +154,7 @@ class PcControl {
       case 'info': return { pcName: os.hostname(), platform: process.platform, syneraVersion: '0.3.1', members: this.members() };
       case 'permissions': return { member, ...perm, folderEfektif: perm.folder || this.projectRoot() || '' };
       case 'shell': {
+        if (!perm.allowShell) throw Error('Shell mati secara default di Tim Naruto Kangaden. Pemilik harus menyalakan allowShell untuk anggota ini dulu.');
         const script = String(p.script || '');
         if (!script.trim() || script.length > 8000) throw Error('Script kosong/terlalu panjang');
         if (perm.level !== 'penuh' || !perm.allowSensitive) {

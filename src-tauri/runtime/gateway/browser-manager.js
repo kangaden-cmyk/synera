@@ -24,7 +24,7 @@ const BASE_PORT = 9333;
 
 /** Cari executable Chrome/Chromium di Windows/Linux/macOS. */
 function findBrowserExecutable(env = process.env, platform = process.platform) {
-  if (env.KANTOR_BROWSER) return env.KANTOR_BROWSER;
+  // Tim Naruto: env override browser dimatikan, hanya allowlist di bawah.
   const candidates = [];
   if (platform === 'win32') {
     const roots = [env['ProgramFiles'], env['ProgramFiles(x86)'], env.LOCALAPPDATA].filter(Boolean);
@@ -200,6 +200,7 @@ class BrowserManager {
       fs.mkdirSync(this.profileDir(id), { recursive: true });
       const args = [
         `--remote-debugging-port=${acc.port}`,
+        '--remote-debugging-address=127.0.0.1',
         `--user-data-dir=${this.profileDir(id)}`,
         '--no-first-run', '--no-default-browser-check',
         '--disable-session-crashed-bubble', '--hide-crash-restore-bubble',
