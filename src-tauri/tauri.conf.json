@@ -1,7 +1,7 @@
 {
-    "productName":  "SYNERA",
-    "version":  "0.14.4",
-    "identifier":  "id.synera.desktop",
+    "productName":  "Tim Naruto Kangaden",
+    "version":  "0.14.5",
+    "identifier":  "id.kangaden.timnaruto",
     "build":  {
                   "frontendDist":  "../renderer"
               },
@@ -10,7 +10,7 @@
                 "windows":  [
                                 {
                                     "label":  "main",
-                                    "title":  "SYNERA",
+                                    "title":  "Tim Naruto Kangaden",
                                     "width":  1440,
                                     "height":  900,
                                     "minWidth":  1024,
@@ -52,4 +52,4 @@
                                             }
                                }
                }
-}
+}

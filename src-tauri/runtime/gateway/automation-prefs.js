@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('fs'),path=require('path');
-const DEFAULTS=Object.freeze({supervisor:true,sleep:true,rotate:true,turbo:false});
+const DEFAULTS=Object.freeze({supervisor:false,sleep:true,rotate:false,turbo:false});
 class AutomationPrefs{
  constructor(file){this.file=file;this.state={...DEFAULTS};try{const s=JSON.parse(fs.readFileSync(file,'utf8'));for(const k of Object.keys(DEFAULTS))if(typeof s[k]==='boolean')this.state[k]=s[k]}catch{}}
  get(){return {...this.state}}
@@ -11,4 +11,4 @@ class AutomationPrefs{
   const tmp=this.file+'.tmp';fs.writeFileSync(tmp,JSON.stringify(next,null,2));fs.renameSync(tmp,this.file);this.state=next;return this.get();
  }
 }
-module.exports={AutomationPrefs,DEFAULTS};
+module.exports={AutomationPrefs,DEFAULTS};

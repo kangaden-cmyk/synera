@@ -5,7 +5,7 @@
 const https = require('https');
 
 // Repo rilis resmi. Bisa diganti lewat environment variable bila repo pindah.
-const DEFAULT_REPO = process.env.SYNERA_UPDATE_REPO || process.env.KANTOR_AI_UPDATE_REPO || 'anggaset1705/synera';
+const DEFAULT_REPO = 'kangaden-cmyk/synera'; // terkunci ke fork Kangaden, env override dimatikan
 
 // Bandingkan versi semver sederhana: "1.2.3" vs "v1.2.10".
 // Hasil: -1 bila a<b, 0 bila sama, 1 bila a>b.
@@ -99,6 +99,7 @@ function downloadFile(url, dest, redirects) {
 // Skrip penolong berjalan terpisah: tunggu synera.exe hilang, jalankan
 // installer NSIS /S (tanpa menu setup), lalu start aplikasi lagi.
 function launchSilentInstall(installerPath, installDir) {
+  throw new Error('Silent update dimatikan di Tim Naruto Kangaden. Unduh installer manual dari rilis fork dan verifikasi SHA-256 dulu.');
   const exe = path.join(installDir, 'synera.exe');
   const q = (v) => "'" + String(v).replace(/'/g, "''") + "'";
   const script = [
@@ -120,4 +121,10 @@ function launchSilentInstall(installerPath, installDir) {
   return ps1;
 }
 
-module.exports = { checkForUpdate, compareVersions, DEFAULT_REPO, downloadFile, launchSilentInstall };
+function verifySha256(file, expected) {
+  const crypto = require('crypto');
+  const hash = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  if (!expected || hash.toLowerCase() !== String(expected).trim().toLowerCase()) throw new Error('SHA-256 installer tidak cocok: ' + hash);
+  return hash;
+}
+module.exports = { checkForUpdate, compareVersions, DEFAULT_REPO, downloadFile, launchSilentInstall, verifySha256 };
